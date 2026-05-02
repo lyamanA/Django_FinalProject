@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Написать статью — DevPulse{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+  <h1 class="form-page-title">Написать статью</h1>
+  <p class="form-page-sub">Поделитесь знаниями с IT-сообществом DevPulse</p>
+
+  <form method="post" enctype="multipart/form-data" class="article-form" novalidate>
+    {% csrf_token %}
+
+    {% if form.errors %}
+    <div class="form-errors-box">
+      Исправьте ошибки: {{ form.errors }}
+    </div>
+    {% endif %}
+
+    <!-- Заголовок -->
+    <div class="form-group">
+      <label for="{{ form.title.id_for_label }}">Заголовок *</label>
+      <input type="text"
+             name="{{ form.title.html_name }}"
+             id="{{ form.title.id_for_label }}"
+             class="form-input"
+             placeholder="Придумайте цепляющий заголовок"
+             value="{{ form.title.value|default:'' }}"
+             required>
+      {% if form.title.errors %}
+        <span class="field-error">{{ form.title.errors.0 }}</span>
+      {% endif %}
+    </div>
+
+    <!-- Категория -->
+    <div class="form-group">
+  <label>Категория</label>
+  {{ form.category }}
+  {{ form.category.errors }}
+</div>
+
+
+
+    <!-- Содержание -->
+    <div class="form-group">
+      <label for="{{ form.content.id_for_label }}">Содержание *</label>
+      <span class="field-hint">Первые ~150 символов будут показаны как превью на главной странице</span>
+      <textarea name="{{ form.content.html_name }}"
+                id="{{ form.content.id_for_label }}"
+                class="form-textarea"
+                rows="14"
+                placeholder="Начните писать вашу статью...">{{ form.content.value|default:'' }}</textarea>
+      {% if form.content.errors %}
+        <span class="field-error">{{ form.content.errors.0 }}</span>
+      {% endif %}
+    </div>
+
+    <!-- Изображение -->
+    <div class="form-group">
+      <label for="{{ form.image.id_for_label }}">Изображение обложки</label>
+      <span class="field-hint">
+        Загрузится автоматически в
+        <a href="https://cloudinary.com" target="_blank" style="color:#e53935;">Cloudinary</a>
+      </span>
+      <div class="form-file-wrap">
+        <div>📁 Выберите изображение с компьютера</div>
+        <input type="file"
+               name="{{ form.image.html_name }}"
+               id="{{ form.image.id_for_label }}"
+               accept="image/*">
+      </div>
+      {% if form.image.errors %}
+        <span class="field-error">{{ form.image.errors.0 }}</span>
+      {% endif %}
+    </div>
+
+    <div class="form-actions">
+      <a href="{% url 'index' %}" class="btn-cancel-form">Отмена</a>
+      <button type="submit" class="btn-submit">Опубликовать →</button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

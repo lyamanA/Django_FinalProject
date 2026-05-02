@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Войти — DevPulse{% endblock %}
+
+{% block content %}
+<div class="form-wrap" style="max-width: 460px;">
+  <h1 class="form-page-title">Войти</h1>
+  <p class="form-page-sub">Войдите чтобы публиковать статьи</p>
+
+  <form method="post" class="article-form" novalidate>
+    {% csrf_token %}
+
+    {% if form.errors %}
+    <div class="form-errors-box">
+      Неверный логин или пароль
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label for="{{ form.username.id_for_label }}">Логин</label>
+      <input type="text"
+             name="username"
+             id="{{ form.username.id_for_label }}"
+             class="form-input"
+             placeholder="Ваш username"
+             autofocus required>
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.password.id_for_label }}">Пароль</label>
+      <input type="password"
+             name="password"
+             id="{{ form.password.id_for_label }}"
+             class="form-input"
+             placeholder="••••••••"
+             required>
+    </div>
+
+    <div class="form-actions">
+      <span style="font-size:13px; color:#999;">
+        Нет аккаунта? Создайте через <a href="/admin/" style="color:#e53935;">/admin/</a>
+      </span>
+      <button type="submit" class="btn-submit">Войти →</button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

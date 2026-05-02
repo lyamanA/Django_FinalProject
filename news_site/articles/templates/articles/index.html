@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DevPulse — Все статьи{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+
+  <div class="main-col">
+    <div class="page-title-bar">
+      <h1 class="page-title">Все статьи</h1>
+    </div>
+
+    <div class="article-list">
+      {% for article in articles %}
+      <div class="article-item">
+        <div class="article-item-inner">
+
+          <div class="article-item-content">
+            <div class="item-meta">
+              {% if article.category %}
+                <span class="cat-badge" style="background: #e53935;">{{ article.category.name }}</span>
+              {% endif %}
+              <span class="item-author">
+                <span class="author-ava">{{ article.author.username|first|upper }}</span>
+                {{ article.author.username }}
+              </span>
+              <span class="item-date">{{ article.created_at|date:"d M Y" }}</span>
+            </div>
+
+            <h2 class="item-title">
+              <a href="{% url 'detail' article.id %}">{{ article.title }}</a>
+            </h2>
+
+            <p class="item-preview">{{ article.short_content }}...</p>
+          </div>
+
+          {% if article.image %}
+          <div class="article-item-image">
+            <a href="{% url 'detail' article.id %}">
+              <img src="{{ article.image.url }}" alt="{{ article.title }}" loading="lazy">
+            </a>
+          </div>
+          {% endif %}
+
+        </div>
+
+        <div class="item-footer">
+          <a href="{% url 'detail' article.id %}" class="btn-read-more">
+            Читать далее
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <div class="item-footer-right">
+            <div class="vote-group">
+              <a href="{% url 'like' article.id %}" class="vote-btn like">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/>
+                  <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                </svg>
+                {{ article.likes }}
+              </a>
+              <a href="{% url 'dislike' article.id %}" class="vote-btn dislike">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/>
+                  <path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>
+                </svg>
+                {{ article.dislikes }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state">
+        <div class="empty-icon">📰</div>
+        <h3>Статей пока нет</h3>
+        <p>Будьте первым — <a href="{% url 'create' %}">напишите статью</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-write">
+        <p>Поделитесь своими знаниями с IT-сообществом</p>
+        <a href="{% url 'create' %}" class="btn-write-full">✍ Написать статью</a>
+      </div>
+    </div>
+  </aside>
+
+</div>
+{% endblock %}
